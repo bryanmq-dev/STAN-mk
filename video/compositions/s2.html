@@ -1,0 +1,29 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#f9f9f9;font-family:Inter,sans-serif;color:#1a1c1c;overflow:hidden}
+#root *{box-sizing:border-box}
+.txt{position:absolute;left:120px;top:230px;width:540px}
+.kick{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B0F2A}
+.ttl{margin-top:18px;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-0.025em;color:#1a1c1c}
+.ttl em{font-style:normal;color:#6B0F2A}
+.sub{margin-top:28px;font-size:30px;line-height:42px;color:#55555c}
+.frame{position:absolute;left:700px;top:170px;width:1100px;height:583px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(78,5,26,.18),0 0 0 2px #e4d3d6}
+.frame img{position:absolute;left:0;top:0;width:100%;height:100%}
+.ring{position:absolute;border-radius:12px;opacity:0;box-shadow:0 0 0 4px #fff,0 0 0 9px #6B0F2A,0 0 0 4000px rgba(26,28,28,.35)}
+.foot{position:absolute;left:120px;bottom:60px;font-size:28px;font-weight:600;color:#55555c;letter-spacing:.02em}
+.foot b{color:#6B0F2A}
+</style>
+<div data-hf-id="hf-u16y" id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+<div data-hf-id="hf-l0ef" id="s2-w" style="position:absolute;inset:0;background:#6B0F2A"></div><div data-hf-id="hf-w8bg" id="s2-n" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:230px;line-height:230px;font-weight:800;letter-spacing:-0.04em;color:#6B0F2A">STAN</div><div data-hf-id="hf-1dw1" id="s2-l" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:40px;line-height:52px;font-weight:600;color:#1a1c1c">Sistema de Trazabilidad de Avance<br data-hf-id="hf-x5px">y Notificación de Titulación</div><div data-hf-id="hf-ptht" id="s2-u" style="position:absolute;left:0;right:0;top:720px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.1em;color:#55555c">UNIVALLE · INGENIERÍA DE SISTEMAS INFORMÁTICOS</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#s2-w',{xPercent:0},{xPercent:-100,duration:0.5,ease:'power3.inOut'},0);
+tl.set('#s2-w',{display:'none'},0.55);
+tl.fromTo('#s2-n',{opacity:0,y:40,scale:1.08},{opacity:1,y:0,scale:1,duration:0.6,ease:'power3.out'},0.25);
+tl.fromTo('#s2-l',{opacity:0,y:24},{opacity:1,y:0,duration:0.35,ease:'power3.out'},0.7);
+tl.fromTo('#s2-u',{opacity:0,y:24},{opacity:1,y:0,duration:0.35,ease:'power3.out'},0.95);
+tl.set({}, {}, 3.125);
+window.__timelines["s2"] = tl;
+</script>
+</template>

@@ -1,0 +1,29 @@
+/* Paleta UNIVALLE: guindo, grises y blanco (se inyecta tras finalize) */
+html[data-theme="light"], svg[data-theme="light"] {
+  --bg:#ffffff !important; --grid:#efeff1 !important; --canvas-dot:#e2e2e6 !important;
+  --text:#1f1f22 !important; --text-muted:#55555c !important; --text-dim:#9a9aa2 !important; --text-faint:#6b6b72 !important;
+  --panel:#ffffff !important; --panel-border:#e4e4e8 !important; --lane-fill:rgba(245,245,247,.7) !important; --lane-stroke:#cfcfd5 !important;
+  --arrow:#8a8a92 !important; --arrow-emphasis:#6B0F2A !important; --mask:#ffffff !important;
+  --frontend-fill:rgba(107,15,42,.07) !important; --frontend-stroke:#6B0F2A !important;
+  --backend-fill:rgba(74,74,80,.08) !important;   --backend-stroke:#4a4a50 !important;
+  --database-fill:rgba(74,10,29,.12) !important;  --database-stroke:#4A0A1D !important;
+  --security-fill:rgba(163,30,70,.08) !important; --security-stroke:#9E1B45 !important;
+  --external-fill:rgba(140,140,148,.12) !important; --external-stroke:#7c7c84 !important;
+  --cloud-fill:rgba(140,140,148,.12) !important;  --cloud-stroke:#6b6b72 !important;
+  --messagebus-fill:rgba(107,15,42,.07) !important; --messagebus-stroke:#8a2846 !important;
+  --toolbar-bg:rgba(255,255,255,.94) !important; --toolbar-border:#d6d6dc !important; --toolbar-text:#3a3a40 !important; --toolbar-hover:#fff !important; --toolbar-menu-bg:#fff !important;
+}
+html[data-theme="dark"], svg[data-theme="dark"] {
+  --bg:#161417 !important; --grid:#262327 !important; --canvas-dot:rgba(200,190,195,.12) !important;
+  --text:#f6f4f5 !important; --text-muted:#b4adb1 !important; --text-dim:#6d666a !important; --text-faint:#8d868a !important;
+  --panel:rgba(32,28,31,.6) !important; --panel-border:#332e31 !important; --lane-fill:rgba(40,35,38,.35) !important; --lane-stroke:#433c40 !important;
+  --arrow:#8d868a !important; --arrow-emphasis:#e0738f !important; --mask:#1d1a1c !important;
+  --frontend-fill:rgba(107,15,42,.35) !important; --frontend-stroke:#e0738f !important;
+  --backend-fill:rgba(90,90,96,.3) !important;    --backend-stroke:#c9c9cf !important;
+  --database-fill:rgba(74,10,29,.5) !important;   --database-stroke:#f0a3b6 !important;
+  --security-fill:rgba(158,27,69,.35) !important; --security-stroke:#ff8fab !important;
+  --external-fill:rgba(60,56,58,.5) !important;   --external-stroke:#a39ca0 !important;
+  --cloud-fill:rgba(60,56,58,.5) !important;      --cloud-stroke:#a39ca0 !important;
+  --messagebus-fill:rgba(107,15,42,.3) !important; --messagebus-stroke:#e0738f !important;
+  --toolbar-bg:rgba(30,27,29,.85) !important; --toolbar-border:#433c40 !important; --toolbar-text:#ece8ea !important; --toolbar-hover:rgba(30,27,29,.95) !important; --toolbar-menu-bg:#1d1a1c !important;
+}

@@ -1,0 +1,34 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#f9f9f9;font-family:Inter,sans-serif;color:#1a1c1c;overflow:hidden}
+#root *{box-sizing:border-box}
+.txt{position:absolute;left:120px;top:230px;width:540px}
+.kick{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B0F2A}
+.ttl{margin-top:18px;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-0.025em;color:#1a1c1c}
+.ttl em{font-style:normal;color:#6B0F2A}
+.sub{margin-top:28px;font-size:30px;line-height:42px;color:#55555c}
+.frame{position:absolute;left:700px;top:170px;width:1100px;height:583px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(78,5,26,.18),0 0 0 2px #e4d3d6}
+.frame img{position:absolute;left:0;top:0;width:100%;height:100%}
+.ring{position:absolute;border-radius:12px;opacity:0;box-shadow:0 0 0 4px #fff,0 0 0 9px #6B0F2A,0 0 0 4000px rgba(26,28,28,.35)}
+.foot{position:absolute;left:120px;bottom:60px;font-size:28px;font-weight:600;color:#55555c;letter-spacing:.02em}
+.foot b{color:#6B0F2A}
+</style>
+<div data-hf-id="hf-4473" id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+<div data-hf-id="hf-kvio" class="txt"><div data-hf-id="hf-35fd" class="kick" id="s5-k">Revisión</div><div data-hf-id="hf-w07i" class="ttl" id="s5-t">Observaciones<br data-hf-id="hf-x5px"><em data-hf-id="hf-6jgo">sobre el mismo PDF</em></div><div data-hf-id="hf-6hvp" class="sub" id="s5-s">Tutor y tribunales marcan; el estudiante corrige y lo vuelven a revisar.</div></div><div data-hf-id="hf-dqlk" class="frame" id="s5-f"><img data-hf-id="hf-zzcj" id="s5-i0" src="assets/img/C01-visor-revisor.webp" alt=""><div data-hf-id="hf-ve7t" class="ring" id="s5-r0" style="left:632px;top:140px;width:155px;height:76px"></div><div data-hf-id="hf-t863" class="ring" id="s5-r1" style="left:71px;top:105px;width:342px;height:408px"></div></div><div data-hf-id="hf-wdr7" class="foot"><b data-hf-id="hf-ayk5">STAN</b> · Ingeniería de Sistemas Informáticos · UNIVALLE</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#s5-k',{opacity:0,y:24},{opacity:1,y:0,duration:0.35,ease:'power3.out'},0.05);
+tl.fromTo('#s5-t',{opacity:0,y:24},{opacity:1,y:0,duration:0.35,ease:'power3.out'},0.15);
+tl.fromTo('#s5-s',{opacity:0,y:24},{opacity:1,y:0,duration:0.35,ease:'power3.out'},0.35);
+tl.fromTo('#s5-f',{opacity:0,x:60,scale:0.97},{opacity:1,x:0,scale:1,duration:0.5,ease:'power3.out'},0.1);
+tl.to('#s5-f',{scale:1.02,duration:3.150,ease:'none'},0.6);
+tl.set('#s5-i0',{opacity:1},0);
+tl.fromTo('#s5-r0',{opacity:0},{opacity:1,duration:0.25,immediateRender:false},0.625);
+tl.fromTo('#s5-r0',{opacity:1},{opacity:0,duration:0.25,immediateRender:false},1.625);
+tl.fromTo('#s5-r1',{opacity:0},{opacity:1,duration:0.25,immediateRender:false},2.188);
+tl.fromTo('#s5-r1',{opacity:1},{opacity:0,duration:0.25,immediateRender:false},3.500);
+tl.set({}, {}, 3.75);
+window.__timelines["s5"] = tl;
+</script>
+</template>

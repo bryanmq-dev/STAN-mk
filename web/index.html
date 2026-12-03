@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAN · Guía del flujo</title>
+<meta name="description" content="Guía interactiva del flujo de STAN, el Sistema de Trazabilidad de Avance y Notificación de Titulación de UNIVALLE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+<style>
+:root{
+  --guindo:#6b1d2f; --guindo-prof:#4e051a; --guindo-elev:#8e2740; --guindo-claro:#ffb3be; --guindo-suave:#f6e9ec;
+  --lienzo:#f9f9f9; --superficie:#fff; --tinta:#1a1c1c; --tenue:#544244; --hilo:#e6d6d8; --gris:#8a8a92;
+  --exito:#0f7b4f; --exito-bg:#e3f4ec; --atencion:#8a5300; --atencion-bg:#fdf0d5; --info:#2c5aa0; --info-bg:#e5eefb; --error:#ba1a1a; --error-bg:#fde7e7;
+  --r-md:10px; --r-lg:14px; --r-xl:18px;
+  --sombra:0 1px 2px rgba(26,28,28,.06),0 8px 24px rgba(78,5,26,.08);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--lienzo);color:var(--tinta);-webkit-font-smoothing:antialiased;overflow:hidden}
+.ms{font-family:"Material Symbols Outlined";font-weight:400;font-style:normal;font-size:20px;line-height:1;display:inline-block;vertical-align:middle;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+button{font:inherit;cursor:pointer}
+
+/* ---------- Barra superior ---------- */
+.top{position:fixed;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:14px;padding:0 24px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--hilo);z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--guindo);letter-spacing:-.01em}
+.brand .logo{width:32px;height:32px;border-radius:10px;background:var(--guindo);color:#fff;display:grid;place-items:center}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--tenue);letter-spacing:.02em}
+.top .sp{flex:1}
+.chip-guia{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--guindo);color:var(--guindo);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.chip-guia:hover{background:var(--guindo-suave)}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--guindo);transition:width .6s var(--ease)}
+
+/* ---------- Diapositivas ---------- */
+.deck{position:fixed;inset:60px 0 72px 0}
+.slide{position:absolute;inset:0;display:grid;align-items:center;padding:28px clamp(16px,4vw,56px);opacity:0;pointer-events:none;transform:translateX(40px);transition:opacity .5s var(--ease),transform .6s var(--ease);overflow:auto}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-40px)}
+.slide .in{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .65s var(--ease)}
+.slide.on .in{opacity:1;transform:none}
+.slide.on .in:nth-child(2){transition-delay:.06s}.slide.on .in:nth-child(3){transition-delay:.12s}.slide.on .in:nth-child(4){transition-delay:.18s}.slide.on .in:nth-child(5){transition-delay:.24s}.slide.on .in:nth-child(6){transition-delay:.3s}
+
+.screen{display:grid;grid-template-columns:minmax(280px,.8fr) 1.7fr;gap:clamp(20px,3vw,44px);max-width:1440px;margin:0 auto;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--guindo);background:var(--guindo-suave);padding:5px 10px;border-radius:999px}
+h1{font-size:clamp(30px,4.2vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,36px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:14px 0 10px}
+.lead{font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--tenue)}
+.pts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.pts li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.pts .ms{color:var(--guindo);font-size:19px;margin-top:1px}
+.rol{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:12px;font-weight:600;color:var(--tenue)}
+.rol b{color:var(--tinta)}
+.btn-tour{margin-top:22px;display:inline-flex;align-items:center;gap:8px;background:var(--guindo);color:#fff;border:0;border-radius:var(--r-md);padding:11px 18px;font-weight:600;box-shadow:0 6px 16px rgba(107,29,47,.25);transition:transform .2s var(--ease),background .2s}
+.btn-tour:hover{background:var(--guindo-elev);transform:translateY(-1px)}
+
+/* Marco de navegador con la captura real */
+.frame{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sombra),0 0 0 1px var(--hilo);overflow:hidden;transform:scale(.97);transition:transform .8s var(--ease)}
+.slide.on .frame{transform:none}
+.frame .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#f3eef0;border-bottom:1px solid var(--hilo)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#d9c9cd}
+.frame .bar span{margin-left:10px;font-size:11px;color:var(--gris);background:#fff;border-radius:6px;padding:3px 10px;flex:1;max-width:340px}
+.shot{position:relative}
+.shot img{display:block;width:100%;height:auto}
+.hs{position:absolute;border-radius:10px;outline:2px solid transparent;transition:outline-color .3s,background .3s}
+.hs::after{content:"";position:absolute;top:-6px;right:-6px;width:12px;height:12px;border-radius:50%;background:var(--guindo);box-shadow:0 0 0 0 rgba(107,29,47,.5);animation:pulso 2.2s infinite}
+.hs:hover{outline-color:var(--guindo);background:rgba(107,29,47,.06)}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(107,29,47,.45)}70%{box-shadow:0 0 0 12px rgba(107,29,47,0)}100%{box-shadow:0 0 0 0 rgba(107,29,47,0)}}
+
+/* ---------- Componentes reconstruidos con el estilo de STAN ---------- */
+.card{background:var(--superficie);border-radius:var(--r-lg);box-shadow:var(--sombra),0 0 0 1px var(--hilo);padding:22px}
+.label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tenue)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.b-pend{background:var(--atencion-bg);color:var(--atencion)}.b-ok{background:var(--exito-bg);color:var(--exito)}.b-info{background:var(--info-bg);color:var(--info)}.b-err{background:var(--error-bg);color:var(--error)}.b-g{background:var(--guindo);color:#fff}
+
+/* Stepper de etapas (mismo patrón que el panel del estudiante) */
+.stepper{display:flex;align-items:flex-start;margin-top:18px}
+.st{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;text-align:center}
+.st .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--guindo-claro);color:var(--guindo);background:#fff;font-weight:700;font-size:14px;transition:all .5s var(--ease)}
+.st.done .dot{background:var(--guindo);border-color:var(--guindo);color:#fff}
+.st.cur .dot{box-shadow:0 0 0 5px var(--guindo-suave);border-color:var(--guindo)}
+.st b{font-size:12.5px}
+.st small{font-size:11px;color:var(--tenue);line-height:1.35}
+.line{flex:1;height:2px;margin-top:19px;background:var(--guindo-claro);position:relative;overflow:hidden}
+.line::after{content:"";position:absolute;inset:0;background:var(--guindo);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.line.done::after{transform:scaleX(1)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.roles span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--hilo);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.roles .ms{font-size:17px;color:var(--guindo)}
+
+/* Ciclo de una observación */
+.ciclo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.ciclo .ms{color:var(--gris);font-size:18px}
+.obs{border:1px solid var(--hilo);border-radius:var(--r-md);padding:12px 14px;background:#fff;margin-top:14px}
+.obs .h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.obs .h em{font-style:normal;background:var(--guindo-suave);color:var(--guindo);border-radius:6px;padding:1px 6px;font-size:11px}
+.obs p{font-size:13.5px;margin:8px 0 6px;line-height:1.45}
+
+/* Panel de defensa interactivo */
+.def{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.def .card{padding:18px}
+.def h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+.nota{display:flex;align-items:baseline;gap:6px;margin:6px 0}
+.nota output{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--guindo)}
+input[type=range]{width:100%;accent-color:var(--guindo)}
+.req{font-size:12.5px;color:var(--tenue);display:flex;gap:6px;align-items:center;margin-top:8px}
+.req .ms{font-size:17px}
+.lock{opacity:.55;filter:grayscale(.4);transition:opacity .4s,filter .4s}
+.fin{margin-top:16px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--guindo-suave);color:var(--guindo);font-weight:700;font-size:14px;opacity:0;transform:translateY(6px);transition:all .5s var(--ease)}
+.fin.show{opacity:1;transform:none}
+
+/* Portada */
+.hero{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .tag{font-size:13px;font-weight:600;color:var(--tenue);margin-top:18px;line-height:1.6}
+.hero .marca{color:var(--guindo)}
+.hero-card{background:linear-gradient(135deg,var(--guindo) 0%,var(--guindo-prof) 55%,#1c2433 100%);color:#fff;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(78,5,26,.35);position:relative;overflow:hidden}
+.hero-card::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-120px;top:-140px;background:radial-gradient(circle,rgba(255,179,190,.35),transparent 65%);animation:flota 9s ease-in-out infinite}
+@keyframes flota{50%{transform:translate(-30px,30px)}}
+.hero-card .label{color:rgba(255,255,255,.75)}
+.hero-card h3{font-size:24px;font-weight:700;margin:6px 0 2px}
+.hero-card .t{margin-top:16px;background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:13px}
+.hero-card .t b{display:block;font-size:15px;margin-top:2px}
+.hero-card .stepper .st b{color:#fff}.hero-card .st .dot{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.hero-card .st.done .dot{background:#fff;color:var(--guindo);border-color:#fff}.hero-card .line{background:rgba(255,255,255,.3)}.hero-card .line::after{background:#fff}
+.hero-card .st small{color:rgba(255,255,255,.7)}
+
+/* Resultados */
+.res{max-width:1200px;margin:0 auto;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.kpi{padding:18px}.kpi .v{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--guindo);margin-top:6px}
+.kpi p{font-size:12.5px;color:var(--tenue);margin-top:4px;line-height:1.4}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+.links{display:grid;gap:10px}
+.links a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid var(--hilo);border-radius:var(--r-md);padding:12px 14px;font-weight:600;font-size:14px;transition:border-color .2s,transform .2s var(--ease)}
+.links a:hover{border-color:var(--guindo);transform:translateX(3px)}
+.links .ms{color:var(--guindo)}
+
+/* ---------- Navegación inferior ---------- */
+.nav{position:fixed;inset:auto 0 0 0;height:72px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-top:1px solid var(--hilo);z-index:20}
+.nb{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-md);padding:10px 16px;font-weight:600;font-size:14px;border:1.5px solid var(--hilo);background:#fff;color:var(--tinta);transition:all .2s var(--ease)}
+.nb:hover:not(:disabled){border-color:var(--guindo);color:var(--guindo)}
+.nb.pri{background:var(--guindo);color:#fff;border-color:var(--guindo)}
+.nb.pri:hover:not(:disabled){background:var(--guindo-elev);color:#fff}
+.nb:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;align-items:center}
+.dots button{width:8px;height:8px;border-radius:999px;border:0;background:var(--hilo);padding:0;transition:all .3s var(--ease)}
+.dots button.on{width:26px;background:var(--guindo)}
+.count{font-size:12px;font-weight:600;color:var(--tenue);min-width:56px;text-align:center}
+
+/* driver.js con la identidad de STAN */
+.driver-popover.stan-pop{font-family:Inter,system-ui,sans-serif;border-radius:14px;padding:18px;max-width:340px;box-shadow:0 18px 40px rgba(26,28,28,.18)}
+.stan-pop .driver-popover-title{font-size:15px;font-weight:700;color:var(--guindo)}
+.stan-pop .driver-popover-description{font-size:13.5px;line-height:1.5;color:var(--tinta)}
+.stan-pop .driver-popover-progress-text{font-size:11.5px;color:var(--tenue)}
+.stan-pop .driver-popover-footer button{font-family:inherit;text-shadow:none;border-radius:8px;padding:6px 12px;font-size:12.5px;border:1px solid var(--hilo)}
+.stan-pop .driver-popover-next-btn{background:var(--guindo);color:#fff;border-color:var(--guindo)}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .screen,.hero,.cols,.def{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .slide{align-items:start}
+  .dots{display:none}
+  .top .chip-guia span.t{display:none}
+  .st{width:44px}.st small{display:none}
+  .st:not(.cur) b{visibility:hidden} /* en celular solo se rotula la etapa actual */
+  .st b{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="logo"><span class="ms">school</span></span><div>STAN<small>Guía del flujo de titulación</small></div></div>
+  <div class="sp"></div>
+  <button class="chip-guia" id="ayuda" type="button"><span class="ms" style="font-size:16px">explore</span><span class="t">¿Cómo uso esta guía?</span></button>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 1 · Portada -->
+  <section class="slide" data-titulo="Portada">
+    <div class="hero">
+      <div>
+        <span class="kicker in"><span class="ms" style="font-size:15px">verified</span> Ingeniería de Sistemas Informáticos · UNIVALLE La Paz</span>
+        <h1 class="in" style="margin-top:16px">La titulación, <span class="marca">de punta a punta</span>, en un solo lugar.</h1>
+        <p class="lead in" style="margin-top:16px"><b>STAN</b> (Sistema de Trazabilidad de Avance y Notificación de Titulación) acompaña cada proyecto de grado desde la propuesta de tema hasta la defensa. Esta guía recorre el flujo real de la aplicación, pantalla por pantalla.</p>
+        <p class="tag in">Avanza con <b>Siguiente</b> o con las flechas ← →. En cada pantalla, <b>Recorrer la pantalla</b> explica sus partes.</p>
+        <button class="btn-tour in" type="button" data-go="1"><span class="ms">play_arrow</span> Empezar</button>
+      </div>
+      <div class="hero-card in" aria-label="Componente del panel del estudiante">
+        <span class="label">Perfil académico</span>
+        <h3>Ana García Pineda</h3>
+        <div style="font-size:13px;opacity:.8">Estudiante · Proyecto de Grado I</div>
+        <div class="t">Título del proyecto<b>Optimización de algoritmos de ruteo con redes neuronales</b></div>
+        <div class="stepper" data-anim>
+          <div class="st done"><div class="dot"><span class="ms">check</span></div><b>Propuesta</b></div><div class="line done"></div>
+          <div class="st done"><div class="dot"><span class="ms">check</span></div><b>Anteproyecto</b></div><div class="line"></div>
+          <div class="st cur"><div class="dot">3</div><b>Desarrollo</b></div><div class="line"></div>
+          <div class="st"><div class="dot">4</div><b>Revisión</b></div><div class="line"></div>
+          <div class="st"><div class="dot">5</div><b>Defensa</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · El proceso y los roles -->
+  <section class="slide" data-titulo="El proceso">
+    <div class="res">
+      <span class="kicker in"><span class="ms" style="font-size:15px">route</span> Cómo funciona</span>
+      <h2 class="in">Cinco etapas, siete roles y un solo expediente por estudiante</h2>
+      <p class="lead in">Antes, la titulación vivía en correos, planillas y enlaces sueltos. En STAN cada proyecto avanza por etapas y cada actor ve solo lo que le toca. Pulsa una etapa para ver qué ocurre en ella.</p>
+      <div class="card in" style="margin-top:20px">
+        <span class="label">Flujo de proceso de graduación</span>
+        <div class="stepper" id="etapas">
+          <div class="st done" data-e="0"><div class="dot">1</div><b>Propuesta</b><small>Matriz de consistencia</small></div><div class="line"></div>
+          <div class="st" data-e="1"><div class="dot">2</div><b>Anteproyecto</b><small>Tutor y tribunales</small></div><div class="line"></div>
+          <div class="st" data-e="2"><div class="dot">3</div><b>Desarrollo</b><small>Versiones y observaciones</small></div><div class="line"></div>
+          <div class="st" data-e="3"><div class="dot">4</div><b>Revisión</b><small>Formularios F1-F4</small></div><div class="line"></div>
+          <div class="st" data-e="4"><div class="dot">5</div><b>Defensa</b><small>Interna y externa</small></div>
+        </div>
+        <p id="etapa-txt" class="lead" style="margin-top:18px;min-height:52px"></p>
+      </div>
+      <div class="roles in">
+        <span><span class="ms">person</span>Estudiante</span><span><span class="ms">menu_book</span>Docente de materia</span><span><span class="ms">supervisor_account</span>Tutor</span><span><span class="ms">gavel</span>Tribunal</span><span><span class="ms">account_balance</span>Director de Carrera</span><span><span class="ms">badge</span>DTC</span><span><span class="ms">groups</span>Comité de Evaluación</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Las pantallas reales se generan desde PANTALLAS (más abajo) e insertan aquí -->
+  <template id="tpl-pantalla">
+    <section class="slide">
+      <div class="screen">
+        <div>
+          <span class="kicker in"></span>
+          <h2 class="in"></h2>
+          <p class="lead in"></p>
+          <ul class="pts in"></ul>
+          <div class="in extra"></div>
+          <button class="btn-tour in" type="button"><span class="ms">explore</span> Recorrer la pantalla</button>
+        </div>
+        <div class="frame in"><div class="bar"><i></i><i></i><i></i><span>stan.isilp.com</span></div><div class="shot"><img alt="" loading="lazy" width="1440" height="763"></div></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- Defensa (componente reconstruido) -->
+  <section class="slide" data-titulo="Defensas" id="s-defensa">
+    <div class="screen">
+      <div>
+        <span class="kicker in"><span class="ms" style="font-size:15px">gavel</span> Paso 11 · Defensas</span>
+        <h2 class="in">Defensa interna, defensa externa y proyecto concluido</h2>
+        <p class="lead in">Con el formulario F3 completo se habilita la defensa interna. La externa exige la interna aprobada, salvo graduación por excelencia. La nota va de 0 a 100 y se aprueba desde 51.</p>
+        <ul class="pts in">
+          <li><span class="ms">task_alt</span><span>Interna habilitada solo con F3 completo.</span></li>
+          <li><span class="ms">lock_open</span><span>Externa encadenada a la interna aprobada.</span></li>
+          <li><span class="ms">flag</span><span>Externa aprobada ⇒ el proyecto queda <b>CONCLUIDO</b>.</span></li>
+        </ul>
+        <p class="rol in"><span class="ms" style="font-size:17px">touch_app</span><span><b>Pruébalo:</b> mueve las notas; el resultado se calcula igual que en STAN.</span></p>
+      </div>
+      <div class="in">
+        <div class="def">
+          <div class="card" id="d-int">
+            <span class="label">Defensa interna</span>
+            <h3><span class="ms" style="color:var(--guindo)">co_present</span> Tribunal interno</h3>
+            <div class="nota"><output id="n1">72</output><span class="lead">/ 100</span></div>
+            <input type="range" min="0" max="100" value="72" id="r1" aria-label="Nota de la defensa interna">
+            <div style="margin-top:10px"><span class="badge" id="b1"></span></div>
+            <div class="req"><span class="ms" style="color:var(--exito)">check_circle</span>F3 completo</div>
+          </div>
+          <div class="card" id="d-ext">
+            <span class="label">Defensa externa</span>
+            <h3><span class="ms" style="color:var(--guindo)">workspace_premium</span> Tribunal externo</h3>
+            <div class="nota"><output id="n2">48</output><span class="lead">/ 100</span></div>
+            <input type="range" min="0" max="100" value="48" id="r2" aria-label="Nota de la defensa externa">
+            <div style="margin-top:10px"><span class="badge" id="b2"></span></div>
+            <div class="req" id="req2"></div>
+          </div>
+        </div>
+        <div class="fin" id="fin"><span class="ms">emoji_events</span> Proyecto CONCLUIDO: la defensa externa fue aprobada.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados y cierre -->
+  <section class="slide" data-titulo="Resultados" id="s-resultados">
+    <div class="res">
+      <span class="kicker in"><span class="ms" style="font-size:15px">insights</span> Resultados preliminares</span>
+      <h2 class="in">Probado con estudiantes de 7mo A y 8vo C</h2>
+      <p class="lead in">Los paralelos de 7mo (hasta tres temas por estudiante) y de 8vo (un tema) sirvieron como prueba base: estudiantes, docentes, tutores y tribunales usaron el flujo real, y lo que se detectó en el uso se corrigió en los sprints siguientes.</p>
+      <div class="kpis in">
+        <div class="card kpi"><span class="label">Roles</span><div class="v">7</div><p>cada uno ve solo lo que le corresponde</p></div>
+        <div class="card kpi"><span class="label">Sprints</span><div class="v">1 – 7</div><p>de la propuesta de tema a la defensa (sep–dic 2026)</p></div>
+        <div class="card kpi"><span class="label">Pruebas automáticas</span><div class="v">376</div><p>333 del servicio y 43 de la interfaz, sin fallos (13-nov-2026)</p></div>
+        <div class="card kpi"><span class="label">Versión</span><div class="v">Beta 1.6</div><p>en producción en stan.isilp.com</p></div>
+      </div>
+      <div class="cols in">
+        <div class="card">
+          <span class="label">Lo que cambió para cada actor</span>
+          <ul class="pts">
+            <li><span class="ms">person</span><span><b>Estudiante:</b> sabe en qué etapa está, qué le observaron y cuándo vence cada entrega.</span></li>
+            <li><span class="ms">rate_review</span><span><b>Revisores:</b> observan sobre el PDF y siguen cada corrección hasta aprobarla.</span></li>
+            <li><span class="ms">account_balance</span><span><b>Dirección:</b> asigna, sigue el avance en tablero y recibe alertas, sin planillas.</span></li>
+          </ul>
+        </div>
+        <div class="links">
+          <a href="diagramas/arquitectura-stan.html" target="_blank" rel="noopener"><span class="ms">hub</span>Diagrama de arquitectura</a>
+          <a href="diagramas/flujo-titulacion.html" target="_blank" rel="noopener"><span class="ms">account_tree</span>Diagrama del flujo de titulación</a>
+          <a href="video.html"><span class="ms">play_circle</span>Video de 30 segundos</a>
+          <a href="media/STAN-Poster-FETEC-2026.pdf" target="_blank" rel="noopener"><span class="ms">image</span>Póster FETEC (PDF)</a>
+          <a href="https://stan.isilp.com" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Abrir STAN</a>
+          <button class="nb" type="button" data-go="0" style="justify-content:center"><span class="ms">restart_alt</span>Volver al inicio</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Navegación de diapositivas">
+  <button class="nb" id="ant" type="button"><span class="ms">arrow_back</span> Anterior</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button class="nb pri" id="sig" type="button">Siguiente <span class="ms">arrow_forward</span></button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+<script>
+/* Pantallas reales de STAN. Zonas en % de la captura: [izq, der, arriba, abajo]. */
+const PANTALLAS = [
+  { img:'A01-login', url:'stan.isilp.com/login', icono:'login', kicker:'Paso 1 · Acceso', titulo:'Cada persona entra a su propio panel',
+    texto:'El ingreso es con el correo institucional. STAN reconoce el rol y lleva a cada quien a su inicio: estudiante, docente o administración.',
+    puntos:['Sesión segura en cookies, con límite de intentos.','Recuperación de contraseña por correo.','Guía interactiva al primer ingreso.'], rol:'Todos los roles',
+    zonas:[[59,90,36,43,'Correo institucional','La cuenta la crea Dirección; no hay registro abierto.'],
+           [59,90,48,56,'Contraseña','Tras varios intentos fallidos el ingreso se bloquea un momento.'],
+           [78,90,45.5,49,'¿Olvidaste tu contraseña?','Envía un enlace de restablecimiento al correo.'],
+           [59,77,58.5,62,'Recordar sesión','Mantiene la sesión 30 días en este dispositivo.'],
+           [59,90,64,72,'Iniciar sesión','Lleva al panel que corresponde al rol.'],
+           [12,38,46,57,'Versión del sistema','Muestra la versión publicada y sus notas de cambios.']] },
+  { img:'B01-dashboard-estudiante', url:'stan.isilp.com/student', icono:'dashboard', kicker:'Paso 2 · Panel del estudiante', titulo:'El estudiante ve dónde está y qué le falta',
+    texto:'Desde el inicio, el estudiante ve su etapa, el estado de su documento, las observaciones pendientes y las próximas fechas.',
+    puntos:['Flujo de graduación con la etapa actual marcada.','Observaciones del tutor con su prioridad.','Hitos del cronograma que vencen pronto.'], rol:'Estudiante',
+    zonas:[[1,17,17.5,24,'Nueva entrega','Sube una versión nueva del documento (como enlace, nunca como archivo).'],
+           [72.5,97,13.6,28.5,'Estado actual','Etapa, materia y tutor asignado, en una sola tarjeta.'],
+           [72.5,97,32,55,'Próximas fechas','Hitos críticos del cronograma que le aplican a este estudiante.'],
+           [21,97,58,76,'Flujo de proceso de graduación','Propuesta → Anteproyecto → Desarrollo → Revisión → Defensa.'],
+           [46.7,71,79,99,'Observaciones del tutor','Lo que falta corregir, con prioridad y acceso directo a subsanar.']] },
+  { img:'B02b-registrar-matrices', url:'stan.isilp.com/student', icono:'table_view', kicker:'Paso 3 · Propuesta de tema', titulo:'La propuesta se registra como matriz de consistencia',
+    texto:'En 7mo, el estudiante propone de una a tres matrices; en 8vo, una. Cada matriz ordena problema, objetivo general, título y objetivos específicos.',
+    puntos:['De 1 a 3 temas en 7mo y uno en 8vo.','Hasta 10 objetivos específicos.','«Ver ejemplo» muestra una matriz modelo.'], rol:'Estudiante',
+    zonas:[[20,79,39,72,'Matriz de consistencia','Problema, objetivo general, título y objetivos específicos en una sola tabla.'],
+           [60,71,70,74,'Agregar objetivo','Suma filas de objetivos específicos hasta un máximo de 10.'],
+           [72,79,74,80,'Siguiente','Pasa a la siguiente matriz o envía la propuesta a revisión.']] },
+  { img:'C06c-revisar-matrices', url:'stan.isilp.com/docente', icono:'fact_check', kicker:'Paso 4 · Aprobación del tema', titulo:'Docente y Comité aprueban la propuesta',
+    texto:'Cada matriz necesita la aprobación del docente de la materia y del Comité de Evaluación. La primera aprobada habilita el proyecto.',
+    puntos:['Doble aprobación: docente + Comité.','Una matriz rechazada se corrige y vuelve a votación.','Si hay varias aprobadas, el estudiante elige cuál usar mientras no suba versiones.'], rol:'Docente de materia y Comité',
+    zonas:[[20,56,18.5,22.5,'Matrices propuestas','Una pestaña por matriz, con su estado: aprobada o rechazada.'],
+           [20,78,26,90,'Contenido de la matriz','El revisor lee la propuesta completa antes de decidir.'],
+           [21,37,92,97,'Doble aprobación','Marca quién ya aprobó: el docente y el Comité.']] },
+  { img:'D04-asignaciones', url:'stan.isilp.com/admin/estudiantes', icono:'assignment_ind', kicker:'Paso 5 · Asignaciones', titulo:'Dirección asigna tutor y tribunales',
+    texto:'Con el tema aprobado, Dirección asigna un tutor y hasta dos tribunales por estudiante, respetando los cupos de cada docente.',
+    puntos:['Máximo 2 tribunales por proyecto.','Un docente no puede ser tutor y tribunal del mismo estudiante.','Tuplas: asigna dos tribunales de una vez.'], rol:'Director y DTC',
+    zonas:[[52,91,15,19,'Vistas','Tabla, Kanban, Asignaciones y Etiquetas sobre los mismos estudiantes.'],
+           [47,60,35,98,'Tutor','Celda editable: se elige el docente desde el panel de la derecha.'],
+           [60.5,72,35,98,'Tribunales','Hasta dos por proyecto; STAN impide repetir al tutor.'],
+           [75,96,36,72,'Docentes','Buscador de docentes con sus cupos disponibles.'],
+           [75,96,75,98,'Tuplas conformadas','Pares metodológico + de proyecto para asignar rápido.']] },
+  { img:'B04-nueva-entrega', url:'stan.isilp.com/student', icono:'upload_file', kicker:'Paso 6 · Entrega de versiones', titulo:'El estudiante sube su documento como enlace',
+    texto:'Cada entrega es una versión numerada (V1, V2…). STAN guarda el enlace al PDF, no el archivo: la tesis queda en el espacio del estudiante.',
+    puntos:['Versiones numeradas con su historial.','Solo enlaces: STAN no almacena tesis.','Al subir, tutor y tribunales reciben una notificación.'], rol:'Estudiante',
+    zonas:[[1,17,17.5,24,'Nueva entrega','Abre el formulario desde cualquier pantalla.'],
+           [36,63,42,47,'Enlace al PDF','Enlace de Drive o OneDrive compartido para lectura.'],
+           [36,63,52,58,'Tipo de entrega','Indica qué se entrega: perfil, avance, versión final…'],
+           [36,63,70,75,'Registrar entrega','Crea la versión y avisa a los revisores.']] },
+  { img:'C01-visor-revisor', url:'stan.isilp.com/visor', icono:'rate_review', kicker:'Paso 7 · Revisión', titulo:'Tutor y tribunales observan sobre el mismo PDF',
+    texto:'El revisor marca un área del documento y escribe la observación. Cada marca queda numerada (OBS-01, OBS-02…) y ligada a su versión.',
+    puntos:['Solo se anota la última versión.','Solo el tutor puede apelar una observación.','Una versión se aprueba cuando todos sus revisores la aprueban.'], rol:'Tutor y tribunales',
+    zonas:[[7,37,19,87,'Observaciones','Lista con autor, versión, prioridad y estado de cada observación.'],
+           [58,71,25,36,'Marca sobre el PDF','El área observada queda resaltada en el documento.'],
+           [31,36,57.5,61,'Apelar','El tutor puede apelar una observación de un tribunal.'],
+           [12.6,30,2,6.5,'Comparar versiones','Muestra la versión anterior junto a la actual.'],
+           [65,77,2,6.5,'Versión','Cambia entre versiones para ver su historial.'],
+           [30,37,11.5,14.7,'Pendientes','Cuántas observaciones faltan resolver.']] },
+  { img:'C02c-subsanar', url:'stan.isilp.com/visor', icono:'edit_note', kicker:'Paso 8 · Subsanación', titulo:'El estudiante corrige y marca dónde lo hizo',
+    texto:'Para cada observación, el estudiante sube la versión nueva, dibuja el área corregida y confirma la subsanación. El revisor la aprueba o la vuelve a observar.',
+    puntos:['Cada corrección apunta a su lugar en la versión nueva.','Reobservar dos veces alerta a Dirección.','La bitácora de cada observación es inmutable.'], rol:'Estudiante y revisores',
+    extra:'<div class="ciclo"><span class="badge b-pend">Pendiente</span><span class="ms">arrow_forward</span><span class="badge b-info">Subsanada</span><span class="ms">arrow_forward</span><span class="badge b-ok">Aprobada</span><span class="ms">more_horiz</span><span class="badge b-err">Apelada</span></div>',
+    zonas:[[31.6,41.6,2,7,'Subir versión','La corrección se hace sobre una versión nueva.'],
+           [7,36,19,56,'Observación en corrección','El estudiante trabaja una observación a la vez.'],
+           [8.4,35,38,42,'Dibujar en la versión nueva','Marca en el PDF dónde quedó la corrección.'],
+           [23,35,51,54,'Confirmar subsanación','Envía la corrección al revisor para su aprobación.'],
+           [40,97,11.5,95,'Documento','El PDF se ve dentro de STAN, sin descargarlo.']] },
+  { img:'B07a-tareas-estudiante', url:'stan.isilp.com/student/tareas', icono:'task', kicker:'Paso 9 · Formularios y tareas', titulo:'F1-F4 y tareas, con fecha de vencimiento',
+    texto:'Los formularios F1 a F4 y las tareas de cada materia se entregan por enlace. Cada una muestra su estado y cuándo vence.',
+    puntos:['F3 completo habilita la defensa interna.','Pendientes, vencidas y entregadas por separado.','Una entrega por actor: estudiante, tutor y tribunales.'], rol:'Estudiante',
+    zonas:[[21,45,25,28.5,'Estados','Pendientes, vencidas y entregadas, con su cantidad.'],
+           [20.6,58,30,46,'Formulario','Materia, tipo de formulario y fecha de vencimiento.'],
+           [50.6,56.3,39,43,'Entregar','Registra el enlace de la entrega.']] },
+  { img:'D01c-cronograma-gantt', url:'stan.isilp.com/admin/cronograma', icono:'calendar_month', kicker:'Paso 10 · Cronograma', titulo:'Un cronograma que avisa solo',
+    texto:'Dirección publica las fechas para cada público, grupo o materia. Un proceso en segundo plano avisa un día antes, seis horas antes y al vencer, solo a quien no entregó.',
+    puntos:['Calendario, línea de tiempo, Gantt y tabla.','Importación desde planilla.','Recordatorios automáticos cada 15 minutos.'], rol:'Director y DTC',
+    zonas:[[20.6,50,14,19,'Vistas','Calendario, Timeline, Gantt y Tabla.'],
+           [80,96,14,19,'Importar y añadir','Carga el cronograma desde una planilla o crea eventos.'],
+           [20.6,77,31,87,'Gantt','Cada actividad con su fecha y su tipo (revisión, fecha límite, defensa).'],
+           [78,96,30,98,'Próximos eventos','Lo que viene, con su público destinatario.']] },
+  { img:'D03b-estudiantes-kanban', url:'stan.isilp.com/admin/estudiantes', icono:'view_kanban', kicker:'Paso 12 · Seguimiento', titulo:'Dirección ve todos los proyectos de un vistazo',
+    texto:'El tablero Kanban agrupa a los estudiantes por estado del proyecto: sin proyecto, borrador, en revisión, observado, aprobado y concluido.',
+    puntos:['Filtros por semestre, materia y estado.','Exportación a Excel y PDF.','Baja lógica y revinculación de proyectos.'], rol:'Director, DTC y Comité',
+    zonas:[[62,91,15,19,'Vistas','El mismo listado en tabla, kanban o asignaciones.'],
+           [20.6,96,28,33,'Filtros','Busca por estudiante, título, semestre, materia o estado.'],
+           [20.6,32.6,36,84,'Sin proyecto','Quienes todavía no registraron su matriz.'],
+           [85,96,36,84,'Concluido','Proyectos con la defensa externa aprobada.']] },
+  { img:'C10-dashboard-admin', url:'stan.isilp.com/admin', icono:'monitoring', kicker:'Paso 13 · Control', titulo:'Indicadores y alertas para decidir a tiempo',
+    texto:'El panel de Dirección resume proyectos, observaciones activas, tutores y días promedio de revisión, y alerta los proyectos sin actividad.',
+    puntos:['Indicadores del periodo académico.','Perfiles pendientes de aprobación.','Alertas de proyectos en riesgo.'], rol:'Director, DTC y Comité',
+    zonas:[[20.6,96,25,38,'Indicadores','Totales del periodo, incluido el promedio de días de revisión.'],
+           [20.6,44.6,41,80,'Estado de proyectos','Distribución: aprobados, en revisión, observados y borradores.'],
+           [72,96,41,79,'Perfiles pendientes','Matrices que esperan al docente o al Comité.'],
+           [72,96,83,97,'Alertas críticas','Proyectos con más de 10 días sin actividad.']] },
+];
+
+const deck = document.getElementById('deck');
+const tpl = document.getElementById('tpl-pantalla');
+const defensa = document.getElementById('s-defensa');
+const resultados = document.getElementById('s-resultados');
+
+PANTALLAS.forEach(p => {
+  const s = tpl.content.firstElementChild.cloneNode(true);
+  s.dataset.titulo = p.kicker.split('· ')[1];
+  s.querySelector('.kicker').innerHTML = `<span class="ms" style="font-size:15px">${p.icono}</span> ${p.kicker}`;
+  s.querySelector('h2').textContent = p.titulo;
+  s.querySelector('.lead').textContent = p.texto;
+  s.querySelector('.pts').innerHTML = p.puntos.map(t => `<li><span class="ms">check_circle</span><span>${t}</span></li>`).join('')
+    + `<li class="rol"><span class="ms">person</span><span>Quién: <b>${p.rol}</b></span></li>`;
+  s.querySelector('.extra').innerHTML = p.extra || '';
+  s.querySelector('.bar span').textContent = p.url;
+  const img = s.querySelector('img');
+  img.src = `img/${p.img}.webp`; img.alt = `Captura real de STAN: ${p.titulo}`;
+  const shot = s.querySelector('.shot');
+  p.zonas.forEach(([x1, x2, y1, y2, t, d], i) => {
+    const h = document.createElement('div');
+    h.className = 'hs'; h.id = `${p.img}-z${i}`; h.title = t;
+    Object.assign(h.style, { left: x1 + '%', width: (x2 - x1) + '%', top: y1 + '%', height: (y2 - y1) + '%' });
+    h.addEventListener('click', () => recorrer(p, i));
+    shot.appendChild(h);
+  });
+  s.querySelector('.btn-tour').addEventListener('click', () => recorrer(p, 0));
+  // Defensas va entre el cronograma (paso 10) y el seguimiento (paso 12)
+  deck.insertBefore(s, p.img === 'D03b-estudiantes-kanban' || p.img === 'C10-dashboard-admin' ? resultados : defensa);
+});
+
+/* ---------- driver.js ---------- */
+const crearDriver = (pasos, inicio = 0) => {
+  const d = window.driver.js.driver({
+    showProgress: true, progressText: '{{current}} de {{total}}', popoverClass: 'stan-pop',
+    nextBtnText: 'Siguiente', prevBtnText: 'Anterior', doneBtnText: 'Listo', overlayColor: '#1a0a10', overlayOpacity: .62,
+    stagePadding: 6, stageRadius: 10, steps: pasos,
+  });
+  d.drive(inicio);
+};
+function recorrer(p, desde) {
+  crearDriver(p.zonas.map((z, i) => ({ element: `#${p.img}-z${i}`, popover: { title: z[4], description: z[5] } })), desde);
+}
+document.getElementById('ayuda').addEventListener('click', () => crearDriver([
+  { element: '#sig', popover: { title: 'Siguiente', description: 'Avanza a la siguiente pantalla del flujo. También funciona la flecha → del teclado.' } },
+  { element: '#ant', popover: { title: 'Anterior', description: 'Vuelve a la pantalla anterior (flecha ←).' } },
+  { element: '#dots', popover: { title: 'Índice', description: 'Salta directo a cualquier pantalla.' } },
+  { element: '.slide.on .btn-tour', popover: { title: 'Recorrer la pantalla', description: 'En cada captura real, explica sus partes una por una. Los puntos que laten también se pueden pulsar.' } },
+].filter(s => document.querySelector(s.element))));
+
+/* ---------- Navegación ---------- */
+const slides = [...deck.querySelectorAll('.slide')];
+const dots = document.getElementById('dots');
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.title = s.dataset.titulo; b.setAttribute('aria-label', `Ir a ${s.dataset.titulo}`);
+  b.addEventListener('click', () => ir(i));
+  dots.appendChild(b);
+});
+let actual = -1;
+function ir(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  if (i === actual) return;
+  slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); });
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+  document.getElementById('ant').disabled = i === 0;
+  document.getElementById('sig').disabled = i === slides.length - 1;
+  document.getElementById('count').textContent = `${i + 1} / ${slides.length}`;
+  document.getElementById('prog').style.width = `${((i + 1) / slides.length) * 100}%`;
+  slides[i].scrollTop = 0;
+  actual = i;
+  try { history.replaceState(null, '', `#${i + 1}`); } catch (e) { /* file:// sin historial */ }
+}
+document.getElementById('ant').addEventListener('click', () => ir(actual - 1));
+document.getElementById('sig').addEventListener('click', () => ir(actual + 1));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => ir(+b.dataset.go)));
+document.addEventListener('keydown', e => {
+  if (document.querySelector('.driver-active')) return; // driver.js maneja sus propias flechas
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') ir(actual + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(actual - 1);
+});
+let x0 = null;
+deck.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+deck.addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 60) ir(actual + (dx < 0 ? 1 : -1));
+  x0 = null;
+});
+
+/* ---------- Etapas (diapositiva 2) ---------- */
+const ETAPAS = [
+  'El estudiante propone su tema con la matriz de consistencia. El docente de la materia y el Comité la aprueban, y la primera aprobada habilita el proyecto.',
+  'Con el proyecto habilitado, Dirección asigna un tutor y hasta dos tribunales. El estudiante prepara su anteproyecto.',
+  'El estudiante sube versiones de su documento; tutor y tribunales observan sobre el PDF y el estudiante subsana hasta que todos aprueban.',
+  'Se completan los formularios F1 a F4 por enlace, según el cronograma, con recordatorios automáticos.',
+  'Con F3 completo se habilita la defensa interna; aprobada, la externa. La externa aprobada concluye el proyecto.',
+];
+const etapas = document.getElementById('etapas');
+function etapa(n) {
+  [...etapas.querySelectorAll('.st')].forEach((s, k) => { s.classList.toggle('done', k < n); s.classList.toggle('cur', k === n); });
+  [...etapas.querySelectorAll('.line')].forEach((l, k) => l.classList.toggle('done', k < n));
+  document.getElementById('etapa-txt').textContent = ETAPAS[n];
+}
+etapas.querySelectorAll('.st').forEach(s => { s.style.cursor = 'pointer'; s.addEventListener('click', () => etapa(+s.dataset.e)); });
+etapa(0);
+
+/* ---------- Defensa: misma regla que STAN (aprueba desde 51) ---------- */
+const APRUEBA = 51;
+function defensas() {
+  const n1 = +r1.value, n2 = +r2.value, ok1 = n1 >= APRUEBA, ok2 = n2 >= APRUEBA;
+  document.getElementById('n1').textContent = n1;
+  document.getElementById('n2').textContent = ok1 ? n2 : '—';
+  const b1 = document.getElementById('b1'), b2 = document.getElementById('b2');
+  b1.className = 'badge ' + (ok1 ? 'b-ok' : 'b-err'); b1.textContent = ok1 ? 'Aprobada' : 'Reprobada';
+  r2.disabled = !ok1;
+  document.getElementById('d-ext').classList.toggle('lock', !ok1);
+  b2.className = 'badge ' + (!ok1 ? 'b-pend' : ok2 ? 'b-ok' : 'b-err');
+  b2.textContent = !ok1 ? 'Bloqueada' : ok2 ? 'Aprobada' : 'Reprobada';
+  document.getElementById('req2').innerHTML = ok1
+    ? '<span class="ms" style="color:var(--exito)">check_circle</span>Interna aprobada'
+    : '<span class="ms" style="color:var(--atencion)">lock</span>Requiere la interna aprobada';
+  document.getElementById('fin').classList.toggle('show', ok1 && ok2);
+}
+const r1 = document.getElementById('r1'), r2 = document.getElementById('r2');
+r1.addEventListener('input', defensas); r2.addEventListener('input', defensas);
+defensas();
+
+ir(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#f9f9f9;font-family:Inter,sans-serif;color:#1a1c1c;overflow:hidden}
+#root *{box-sizing:border-box}
+.txt{position:absolute;left:120px;top:230px;width:540px}
+.kick{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B0F2A}
+.ttl{margin-top:18px;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-0.025em;color:#1a1c1c}
+.ttl em{font-style:normal;color:#6B0F2A}
+.sub{margin-top:28px;font-size:30px;line-height:42px;color:#55555c}
+.frame{position:absolute;left:700px;top:170px;width:1100px;height:583px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(78,5,26,.18),0 0 0 2px #e4d3d6}
+.frame img{position:absolute;left:0;top:0;width:100%;height:100%}
+.ring{position:absolute;border-radius:12px;opacity:0;box-shadow:0 0 0 4px #fff,0 0 0 9px #6B0F2A,0 0 0 4000px rgba(26,28,28,.35)}
+.foot{position:absolute;left:120px;bottom:60px;font-size:28px;font-weight:600;color:#55555c;letter-spacing:.02em}
+.foot b{color:#6B0F2A}
+</style>
+<div data-hf-id="hf-3pu3" id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+<div data-hf-id="hf-xlac" style="position:absolute;inset:0;background:#6B0F2A"></div><div data-hf-id="hf-8umu" id="s1-c0" style="position:absolute;left:160px;top:640px;transform:rotate(-4deg);padding:14px 22px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-size:28px;font-weight:600;white-space:nowrap">correo_reenviado_v3.eml</div><div data-hf-id="hf-wq6m" id="s1-c1" style="position:absolute;left:1180px;top:220px;transform:rotate(3deg);padding:14px 22px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-size:28px;font-weight:600;white-space:nowrap">planilla_titulacion_FINAL.xlsx</div><div data-hf-id="hf-lvlj" id="s1-c2" style="position:absolute;left:1260px;top:760px;transform:rotate(-2deg);padding:14px 22px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-size:28px;font-weight:600;white-space:nowrap">enlace_tesis (2).pdf</div><div data-hf-id="hf-cgox" id="s1-c3" style="position:absolute;left:260px;top:250px;transform:rotate(2deg);padding:14px 22px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-size:28px;font-weight:600;white-space:nowrap">¿ya revisaron?</div><div data-hf-id="hf-7br8" id="s1-q" style="position:absolute;left:0;right:0;top:410px;text-align:center;color:#fff;font-size:92px;line-height:104px;font-weight:800;letter-spacing:-0.03em">¿En qué etapa va<br data-hf-id="hf-x5px">tu proyecto de grado?</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#s1-q',{scale:1.05},{scale:1,duration:0.5,ease:'power3.out'},0);
+tl.fromTo('#s1-c0',{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:'power2.out'},0.50);
+tl.fromTo('#s1-c1',{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:'power2.out'},0.75);
+tl.fromTo('#s1-c2',{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:'power2.out'},1.00);
+tl.fromTo('#s1-c3',{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:'power2.out'},1.25);
+tl.to('#s1-c0',{y:-24,duration:2.2,ease:'none'},0.80);
+tl.to('#s1-c1',{y:-24,duration:2.2,ease:'none'},1.05);
+tl.to('#s1-c2',{y:-24,duration:2.2,ease:'none'},1.30);
+tl.to('#s1-c3',{y:-24,duration:2.2,ease:'none'},1.55);
+tl.set({}, {}, 3.125);
+window.__timelines["s1"] = tl;
+</script>
+</template>

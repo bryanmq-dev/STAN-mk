@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAN · Video</title>
+<style>
+html,body{margin:0;height:100%;background:#4e051a;font-family:system-ui,sans-serif}
+video{width:100%;height:100%;object-fit:contain;display:block}
+a,button{position:fixed;bottom:16px;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#6b1d2f;font:600 14px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a{left:16px}button{right:16px}
+</style>
+</head>
+<body>
+<!-- Para dejarlo de fondo en el stand: arranca mudo (regla de autoplay) y corre en loop. -->
+<video id="v" src="media/stan-fetec-30s.mp4" poster="media/portada.jpg" autoplay muted loop playsinline controls></video>
+<a href="./">Ver la guía</a>
+<button type="button" onclick="v.muted=!v.muted;this.textContent=v.muted?'Activar sonido':'Silenciar';v.play()">Activar sonido</button>
+</body>
+</html>

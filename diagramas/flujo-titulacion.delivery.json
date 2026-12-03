@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5d3fa6ec-4bfd-4dc3-954e-4001aceec739",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/mnt/projects/STAN/presentation/diagramas/flujo.candidate.json",
+  "output": "/mnt/projects/STAN/presentation/diagramas/flujo-titulacion.html",
+  "specification": {
+    "sha256": "92a8149e2292e7a2180552c0883c71173aa1d7c2b672fc80685c476864cdfc7b",
+    "bytes": 32315
+  },
+  "artifact": {
+    "sha256": "93d4a9fe88b2826faa5261eab6d44d9fc786370a9f74c0f49c75db22f4a6eafa",
+    "bytes": 764096
+  }
+}
