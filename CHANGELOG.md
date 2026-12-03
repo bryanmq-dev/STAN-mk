@@ -13,4 +13,5 @@
 - Grafo visual del código de frontend y backend en `web/grafo.html`, enlazado desde la guía.
 
 #### Cambiado
+- La barra de progreso de la guía se anima con `transform` en vez de `width`.
 - El repositorio es público: se versiona solo el grafo visual, sin sus datos ni reportes.
