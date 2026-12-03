@@ -147,7 +147,7 @@ def bullets(items, size=16):
 
 
 def build(tpl, out):
-    arq_w, flujo_w, visor_w = 11.2, 7.4, 7.0
+    arq_w, flujo_w, visor_w = 11.2, 7.4, 5.4
     body = []
     body.append(row(
         cell(logo("rId4", 2.6, "logo-univalle"), pct=1100, valign="center"),
@@ -174,12 +174,14 @@ def build(tpl, out):
              + para(run("Revisión con observaciones sobre el PDF (captura real de STAN).", 13, False, GRIS, italic=True), "center", 10, 0),
              span=2),
     ))
-    shot_w = 6.25
-    tab_pos = [round((shot_w + 0.3) * 1440 * i) for i in (1, 2)]
+    shot_w = 5.7
+    # la franja va centrada: cada pie arranca donde empieza su captura
+    izq = (USABLE / 1440 - 0.35 - 3 * shot_w - 0.27) / 2
+    tab_pos = [round((izq + i * (shot_w + 0.135)) * 1440) for i in range(3)]
     body.append(row(header("STAN EN USO", 4)))
     body.append(row(cell(
         para("".join(image(rid, shot_w, 763 / 1440) + (run("  ") if i < 2 else "") for i, (rid, _) in enumerate(CAPTURAS)), "center", 40, 10)
-        + para("".join((('<w:r><w:tab/></w:r>' if i else "") + run(c, 14, False, GRIS, italic=True)) for i, (_, c) in enumerate(CAPTURAS)),
+        + para("".join(('<w:r><w:tab/></w:r>' + run(c, 14, False, GRIS, italic=True)) for i, (_, c) in enumerate(CAPTURAS)),
                "left", 0, 30, tabs=tab_pos),
         span=4)))
     body.append(row(header("ASIGNATURA", 2), header("INTEGRANTES", 2)))
@@ -188,6 +190,9 @@ def build(tpl, out):
              + para(run("Docente: ", 17, True) + run("José César Landívar Córdova", 17), "left", 0, 20)
              + para(run("Semestre: ", 17, True) + run("6to", 17), "left", 0, 40), span=2),
         cell(para(run("Mamani Quispe Bryan Iban", 17, True), "left", 40, 20)
+             + para(run("Jhael Dubraska Arguedas Guerreros", 17, True), "left", 0, 20)
+             + para(run("Carlos Eduardo Conde Mamani", 17, True), "left", 0, 20)
+             + para(run("Eithan Li-Jhaim Aliaga Cori", 17, True), "left", 0, 20)
              + para(run("Ingeniería de Sistemas Informáticos — UNIVALLE La Paz", 15, False, GRIS), "left", 0, 20)
              + para(run("Aval: Ing. MsC. Limber Sanchez Mendoza, Director de Carrera", 15, False, GRIS), "left", 0, 40), span=2),
     ))

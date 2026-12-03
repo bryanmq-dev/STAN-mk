@@ -14,5 +14,6 @@
 
 #### Cambiado
 - Póster: semestre «6to» en la sección de asignatura.
+- Póster: cuatro integrantes; capturas ajustadas para mantener una sola página.
 - La barra de progreso de la guía se anima con `transform` en vez de `width`.
 - El repositorio es público: se versiona solo el grafo visual, sin sus datos ni reportes.
