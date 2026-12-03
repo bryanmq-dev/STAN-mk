@@ -186,7 +186,7 @@ def build(tpl, out):
     body.append(row(
         cell(para(run("Nombre de la asignatura: ", 17, True) + run("Proyecto de Sistemas III", 17), "left", 40, 20)
              + para(run("Docente: ", 17, True) + run("José César Landívar Córdova", 17), "left", 0, 20)
-             + para(run("Semestre: ", 17, True) + run("[por confirmar]", 17, color="B00020"), "left", 0, 40), span=2),
+             + para(run("Semestre: ", 17, True) + run("6to", 17), "left", 0, 40), span=2),
         cell(para(run("Mamani Quispe Bryan Iban", 17, True), "left", 40, 20)
              + para(run("Ingeniería de Sistemas Informáticos — UNIVALLE La Paz", 15, False, GRIS), "left", 0, 20)
              + para(run("Aval: Ing. MsC. Limber Sanchez Mendoza, Director de Carrera", 15, False, GRIS), "left", 0, 40), span=2),
