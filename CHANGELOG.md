@@ -10,3 +10,7 @@
 - Guía web interactiva de 16 diapositivas con driver.js, página de video y descarga del póster.
 - Video de 30 s (1920×1080) y sus fuentes.
 - Despliegue estático con Dockerfile (nginx sin privilegios) y script de códigos QR.
+- Grafo visual del código de frontend y backend en `web/grafo.html`, enlazado desde la guía.
+
+#### Cambiado
+- El repositorio es público: se versiona solo el grafo visual, sin sus datos ni reportes.

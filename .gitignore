@@ -2,3 +2,7 @@ video/work/
 video/renders/
 video/.hyperframes/
 **/__pycache__/
+grafo-graphify/
+diagramas/*.browser-check.json
+diagramas/*.delivery.json
+diagramas/*.finalize*.json

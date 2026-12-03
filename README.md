@@ -4,11 +4,11 @@ Material de presentación de STAN para FETEC 2026.
 
 | Carpeta | Contenido |
 |---|---|
-| `web/` | **Lo que se publica**: guía interactiva, video, póster PDF y diagramas |
+| `web/` | **Lo que se publica**: guía interactiva, video, póster PDF, diagramas y grafo del código |
 | `poster/` | Póster 55 × 77 cm y su generador (`build_poster.py`) |
 | `video/` | Fuentes del video de 30 s (HyperFrames) |
 | `diagramas/` | Fuentes archify de arquitectura y flujo |
-| `grafo-graphify/` | Grafo del código (no se publica en la web) |
+| `web/grafo.html` | Grafo visual de cómo se relaciona el código (graphify) |
 
 ## Desplegar
 
